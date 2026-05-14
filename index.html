@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>MangaTrack Pro — ติดตามมังงะเรื่องโปรดของคุณ</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-text">Manga<span class="highlight">Track</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" onclick="setTimeout(() => document.getElementById('searchInput').focus(), 500)">ค้นหา</a></li>
+                <li><a href="#features">ฟีเจอร์</a></li>
+                <li><a href="#mangagrid">มังงะยอดฮิต</a></li>
+                <li><a href="#dashboard">แดชบอร์ด</a></li>
+
+                <li class="auth-buttons"><a href="#" class="btn btn-outline" id="navLoginBtn">เข้าสู่ระบบ</a></li>
+                <li class="auth-buttons"><a href="#" class="btn btn-primary" id="navRegisterBtn">สมัครสมาชิกฟรี</a></li>
+                <li class="user-profile hidden" id="navUserProfile">
+                    <a href="#" class="btn btn-outline" id="navLogoutBtn">ออกจากระบบ (<span
+                            id="displayUsername"></span>)</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="container hero-content">
+                <h1 class="hero-title">
+                    ติดตามมังงะได้<br>
+                    <span class="gradient-text">ง่ายกว่าที่เคย</span>
+                </h1>
+                <p class="hero-subtitle">
+                    อัปเดตตอนใหม่ รับการแจ้งเตือนเรียลไทม์ และไม่พลาดมังงะเรื่องโปรดของคุณอีกต่อไป
+                </p>
+
+                <form class="search-form" id="searchForm">
+                    <input type="text" id="searchInput" placeholder="ค้นหามังงะที่ต้องการ..." class="search-input"
+                        required>
+                    <button type="submit" id="searchBtn" class="btn btn-primary btn-search">ค้นหา</button>
+                </form>
+
+                <div id="searchResultsContainer" class="manga-grid hidden" style="margin-top: 40px; text-align: left;">
+                </div>
+
+                <p class="hero-stats">
+                    มังงะในระบบกว่า <strong>10,000+</strong> เรื่อง
+                </p>
+            </div>
+
+            <div class="glow-orb orb-1"></div>
+            <div class="glow-orb orb-2"></div>
+        </section>
+
+        <section class="dashboard-preview" id="dashboard">
+            <div class="container">
+                <div class="glass-card dashboard-card">
+                    <div class="dashboard-header">
+                        <h2>ภาพรวมแดชบอร์ด</h2>
+                        <span class="live-dot"></span>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <span class="stat-number" id="statTotalTracked">0</span> <span
+                                class="stat-label">ติดตามทั้งหมด</span>
+                        </div>
+                        <div class="stat-box" style="position: relative;">
+                            <span class="stat-number" id="statReading">0</span>
+                            <span class="stat-label">กำลังอ่าน</span>
+                            <button id="btnClearReading" class="badge" style="position: absolute; top: 10px; right: 10px; background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); cursor: pointer; padding: 2px 6px; font-size: 0.7rem;">ล้าง</button>
+                        </div>
+                        <div class="stat-box" style="position: relative;">
+                            <span class="stat-number" id="statReadChapters">0</span>
+                            <span class="stat-label">อ่านไปแล้ว (ตอน)</span>
+                            <button id="btnClearChapters" class="badge" style="position: absolute; top: 10px; right: 10px; background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); cursor: pointer; padding: 2px 6px; font-size: 0.7rem;">ล้าง</button>
+                        </div>
+                        <div class="stat-box" style="position: relative;">
+                            <span class="stat-number" id="statNewAlerts">0</span>
+                            <span class="stat-label">แจ้งเตือนใหม่</span>
+                            <button id="btnClearAlerts" class="badge" style="position: absolute; top: 10px; right: 10px; background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); cursor: pointer; padding: 2px 6px; font-size: 0.7rem;">ล้าง</button>
+                        </div>
+                    </div>
+
+                    <div class="recent-updates">
+                        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                            <h3>มังงะที่กำลังติดตาม</h3>
+                            <span id="lastUpdatedText" style="font-size: 0.8rem; color: rgba(255,255,255,0.5);"></span>
+                        </div>
+                        <ul class="update-list" id="dashboardTrackedList">
+                            <li class="update-item"><span
+                                    style="color: rgba(255,255,255,0.5);">ยังไม่ได้ติดตามมังงะเรื่องใดเลย
+                                    ค้นหาแล้วกดติดตามด้านบนได้เลย!</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="recent-updates">
+                        <h3>อัปเดตตอนใหม่ล่าสุด</h3>
+                        <ul class="update-list" id="recentUpdatesList">
+                            <li class="update-item"><span
+                                    style="color: rgba(255,255,255,0.5);">กำลังโหลดข้อมูลอัปเดต...</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="manga-grid-section" id="mangagrid">
+            <div class="container">
+                <h2 class="section-title">มังงะยอดฮิต</h2>
+                <div class="manga-grid" id="mangaGridContainer">
+                    <p style="text-align: center; width: 100%; grid-column: 1 / -1;">กำลังโหลดข้อมูลมังงะ...</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="features-section" id="features">
+            <div class="container">
+                <h2 class="section-title">ทำไมถึงต้องใช้ MangaTrack?</h2>
+                <p class="section-subtitle">ครบทุกฟังก์ชันที่คุณต้องการเพื่อจัดการลิสต์มังงะ</p>
+                <div class="features-grid">
+                    <div class="glass-card feature-card">
+                        <h3>🔔 แจ้งเตือนเรียลไทม์</h3>
+                        <p>รับการแจ้งเตือนทันทีผ่านระบบ SSE เมื่อมีตอนใหม่มา</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <h3>📊 แดชบอร์ดอัจฉริยะ</h3>
+                        <p>ดูสถิติการอ่าน และเช็คความคืบหน้าของคุณได้ในหน้าเดียว</p>
+                    </div>
+                    <div class="glass-card feature-card">
+                        <h3>📱 อ่านได้ทุกอุปกรณ์</h3>
+                        <p>ระบบซิงค์ข้อมูลข้ามแพลตฟอร์ม จะอ่านบนคอมหรือมือถือก็ลื่นไหล</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 MangaTrack Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="authModal" class="modal-overlay hidden">
+        <div class="glass-card modal-content">
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+            <div class="auth-header">
+                <h2>เข้าสู่ระบบ</h2>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin">เข้าสู่ระบบ</button>
+                <button class="auth-tab" id="tabRegister">สมัครสมาชิก</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <input type="email" id="loginEmail" class="form-input" placeholder="อีเมล" required>
+                <input type="password" id="loginPassword" class="form-input" placeholder="รหัสผ่าน" required>
+                <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">เข้าสู่ระบบ</button>
+            </form>
+
+            <form id="registerForm" class="auth-form hidden">
+                <input type="text" id="regUsername" class="form-input" placeholder="ชื่อผู้ใช้ (Username)" required>
+                <input type="email" id="regEmail" class="form-input" placeholder="อีเมล" required>
+                <input type="password" id="regPassword" class="form-input" placeholder="รหัสผ่าน" required>
+                <button type="submit" class="btn btn-primary btn-full" id="regSubmitBtn">สมัครสมาชิก</button>
+            </form>
+
+            <div id="authMessage" class="auth-message hidden"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
